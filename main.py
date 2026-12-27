@@ -14,6 +14,7 @@ def main() -> None:
                   "yesterday's shirt",
                   "blame traffic"):
         assert token in LINE, token
+    assert LINE[0].isupper() and LINE.endswith(".") and LINE.count(".") == 1
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
