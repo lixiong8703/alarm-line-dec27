@@ -21,6 +21,7 @@ def main() -> None:
     assert LINE.startswith("Shh, ") and LINE.endswith("blame traffic.")
     assert LINE.index("nine more minutes") < LINE.index("skip the shower")
     assert LINE.index("skip the shower") < LINE.index("blame traffic")
+    assert LINE.count("'") == 2 and not any(ch.isdigit() for ch in LINE)
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
